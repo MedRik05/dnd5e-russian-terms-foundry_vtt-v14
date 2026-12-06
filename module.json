@@ -1,0 +1,25 @@
+{
+  "id": "dnd5e-russian-terms",
+  "title": "D&D 5e — исправление русской терминологии",
+  "description": "Независимый патч русской терминологии для D&D 5e: характеристики, навыки, спасброски, категории заклинаний, состояния и типы урона.",
+  "version": "1.1.2",
+  "type": "module",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/translation-overrides.js"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system"
+      }
+    ]
+  },
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE"
+}
