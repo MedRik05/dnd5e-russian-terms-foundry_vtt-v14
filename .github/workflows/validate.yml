@@ -1,0 +1,44 @@
+name: Validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate module manifest
+        run: python -m json.tool module.json > /dev/null
+      - name: Validate JavaScript and project metadata
+        run: node scripts/validate.mjs
+      - name: Test release packaging
+        run: |
+          VERSION="$(python -c 'import json; print(json.load(open("module.json", encoding="utf-8"))["version"])')"
+          python scripts/build-release.py --repository example/dnd5e-russian-terms --tag "v${VERSION}" --output dist
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          manifest = json.loads(Path('dist/module.json').read_text(encoding='utf-8'))
+          assert manifest['download'].endswith('/releases/download/v1.1.2/module.zip')
+          with zipfile.ZipFile('dist/module.zip') as archive:
+              names = set(archive.namelist())
+              assert 'module.json' in names
+              assert 'scripts/translation-overrides.js' in names
+              assert not any(name.startswith('dnd5e-russian-terms/') for name in names)
+          print('Release package layout validated.')
+          PY
