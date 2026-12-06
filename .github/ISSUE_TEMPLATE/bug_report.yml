@@ -1,0 +1,55 @@
+name: Сообщить об ошибке
+description: Сообщить о некорректном переводе, конфликте или проблеме загрузки модуля.
+title: "[Ошибка]: "
+labels:
+  - bug
+body:
+  - type: input
+    id: foundry-version
+    attributes:
+      label: Версия Foundry VTT
+      placeholder: "Например, 14.3xx"
+    validations:
+      required: true
+  - type: input
+    id: dnd5e-version
+    attributes:
+      label: Версия системы dnd5e
+      placeholder: "Укажите номер версии из Setup → Game Systems"
+    validations:
+      required: true
+  - type: input
+    id: patch-version
+    attributes:
+      label: Версия D&D 5e Russian Terms
+      placeholder: "Например, 1.1.2"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемый перевод
+      description: Какой термин должен отображаться?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактический результат
+      description: Что отображается вместо ожидаемого термина?
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Где возникает проблема?
+      description: Лист персонажа, диалог, карточка чата, предмет, заклинание и т. п.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Ошибки консоли и дополнительные сведения
+      description: Добавьте релевантные сообщения из F12 → Console. Не включайте пароли, токены или персональные данные.
+    validations:
+      required: false
