@@ -1,0 +1,45 @@
+name: Предложить термин
+description: Предложить новый перевод или улучшение существующего термина.
+title: "[Термин]: "
+labels:
+  - terminology
+body:
+  - type: input
+    id: english
+    attributes:
+      label: Английский термин
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Текущий перевод в Foundry
+    validations:
+      required: true
+  - type: input
+    id: proposed
+    attributes:
+      label: Предлагаемый русский вариант
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: Ключ локализации (если известен)
+      placeholder: "Например, DND5E.SkillPrc"
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Контекст отображения
+      description: Укажите лист, окно, список, подсказку или другой экран.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Источник или обоснование
+      description: Добавьте ссылку, цитату из книги или изображение, если это уместно.
+    validations:
+      required: true
